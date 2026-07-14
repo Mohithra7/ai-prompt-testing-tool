@@ -1,0 +1,95 @@
+"""
+AI Prompt Testing Tool
+-----------------------
+This tool demonstrates prompt engineering by taking one topic/question
+and showing how 3 different prompt styles would be written, along with
+sample AI responses for each style. It helps compare which prompting
+technique gives the clearest, most useful answer.
+
+Author: Mohithra B
+"""
+
+# Pre-written sample responses for demo purposes (no API key needed)
+SAMPLE_RESPONSES = {
+    "photosynthesis": {
+        "direct": (
+            "Photosynthesis is the process by which plants use sunlight, "
+            "water, and carbon dioxide to create oxygen and energy in the "
+            "form of glucose."
+        ),
+        "role_based": (
+            "Great question! Imagine plants are like tiny food factories. "
+            "They take in sunlight (like electricity), water, and air, and "
+            "turn it into their own food, releasing oxygen for us to breathe!"
+        ),
+        "step_by_step": (
+            "1. The plant absorbs sunlight through its leaves.\n"
+            "2. Roots take in water from the soil.\n"
+            "3. Leaves take in carbon dioxide from the air.\n"
+            "4. Using sunlight as energy, the plant converts water and "
+            "carbon dioxide into glucose (food) and oxygen.\n"
+            "5. Oxygen is released into the air; glucose is used for growth."
+        ),
+    },
+    "default": {
+        "direct": "This is a direct, straightforward explanation of the topic.",
+        "role_based": "As an expert in this field, let me explain this in a simple, relatable way...",
+        "step_by_step": "1. First...\n2. Then...\n3. Finally...",
+    },
+}
+
+
+def build_prompts(topic):
+    """Builds 3 different prompt styles for a given topic."""
+    prompts = {
+        "Direct Prompt": f"Explain {topic}.",
+        "Role-Based Prompt": f"You are a friendly teacher. Explain {topic} to a 10-year-old.",
+        "Step-by-Step Prompt": f"Explain {topic} in simple numbered steps.",
+    }
+    return prompts
+
+
+def get_sample_response(topic, style_key):
+    """Fetches a pre-written sample response for the topic and style."""
+    topic_key = topic.strip().lower()
+    responses = SAMPLE_RESPONSES.get(topic_key, SAMPLE_RESPONSES["default"])
+    return responses[style_key]
+
+
+def display_comparison(topic):
+    """Displays the 3 prompt styles and their sample responses side by side."""
+    prompts = build_prompts(topic)
+    style_keys = ["direct", "role_based", "step_by_step"]
+
+    print("\n" + "=" * 70)
+    print(f"PROMPT COMPARISON FOR TOPIC: '{topic}'")
+    print("=" * 70)
+
+    for (label, prompt_text), style_key in zip(prompts.items(), style_keys):
+        print(f"\n--- {label} ---")
+        print(f"Prompt sent: \"{prompt_text}\"")
+        print(f"Response:\n{get_sample_response(topic, style_key)}")
+        print("-" * 70)
+
+
+def main():
+    print("AI PROMPT TESTING TOOL")
+    print("This tool shows how different prompt styles change the AI's response.")
+    print("(Note: This demo version uses pre-written sample responses,")
+    print(" since no API key is connected. Try the topic 'photosynthesis'")
+    print(" to see a full example, or enter any topic to see the prompt styles.)\n")
+
+    topic = input("Enter a topic/question to test: ").strip()
+    if not topic:
+        topic = "photosynthesis"
+        print(f"No input given, using default topic: '{topic}'")
+
+    display_comparison(topic)
+
+    print("\nDone! This demonstrates how prompt phrasing changes AI responses.")
+    print("In a full version with API access, real-time responses from")
+    print("Claude or ChatGPT would be fetched instead of sample text.")
+
+
+if __name__ == "__main__":
+    main()
